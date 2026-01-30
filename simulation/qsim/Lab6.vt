@@ -1,0 +1,890 @@
+// Copyright (C) 1991-2013 Altera Corporation
+// Your use of Altera Corporation's design tools, logic functions 
+// and other software and tools, and its AMPP partner logic 
+// functions, and any output files from any of the foregoing 
+// (including device programming or simulation files), and any 
+// associated documentation or information are expressly subject 
+// to the terms and conditions of the Altera Program License 
+// Subscription Agreement, Altera MegaCore Function License 
+// Agreement, or other applicable license agreement, including, 
+// without limitation, that your use is for the sole purpose of 
+// programming logic devices manufactured by Altera and sold by 
+// Altera or its authorized distributors.  Please refer to the 
+// applicable agreement for further details.
+
+// *****************************************************************************
+// This file contains a Verilog test bench with test vectors .The test vectors  
+// are exported from a vector file in the Quartus Waveform Editor and apply to  
+// the top level entity of the current Quartus project .The user can use this   
+// testbench to simulate his design using a third-party simulation tool .       
+// *****************************************************************************
+// Generated on "11/19/2025 02:44:36"
+                                                                        
+// Verilog Self-Checking Test Bench (with test vectors) for design :    Lab6BlockDiagram
+// 
+// Simulation tool : 3rd Party
+// 
+
+`timescale 1 ps/ 1 ps
+module Lab6BlockDiagram_vlg_sample_tst(
+	A,
+	B,
+	clock,
+	data_in,
+	Enable,
+	resetFSM,
+	resetLatches,
+	sampler_tx
+);
+input [7:0] A;
+input [7:0] B;
+input  clock;
+input  data_in;
+input  Enable;
+input  resetFSM;
+input  resetLatches;
+output sampler_tx;
+
+reg sample;
+time current_time;
+always @(A or B or clock or data_in or Enable or resetFSM or resetLatches)
+                                                                                
+begin                                                 
+ if ($realtime > 0)                                   
+ begin                                                
+	if ($realtime == 0 || $realtime != current_time)  
+	begin									          
+		if (sample === 1'bx)                          
+			sample = 0;                               
+		else                                          
+			sample = ~sample;                         
+	end										          
+	current_time = $realtime;					      
+ end                                                  
+end                                                   
+
+assign sampler_tx = sample;
+endmodule
+
+module Lab6BlockDiagram_vlg_check_tst (
+	FSM_LEDS,
+	LedSign,
+	LeftLeds,
+	RightLeds,
+	sampler_rx
+);
+input [0:6] FSM_LEDS;
+input [0:6] LedSign;
+input [0:6] LeftLeds;
+input [0:6] RightLeds;
+input sampler_rx;
+
+reg [0:6] FSM_LEDS_expected;
+reg [0:6] LedSign_expected;
+reg [0:6] LeftLeds_expected;
+reg [0:6] RightLeds_expected;
+
+reg [0:6] FSM_LEDS_prev;
+reg [0:6] LedSign_prev;
+reg [0:6] LeftLeds_prev;
+reg [0:6] RightLeds_prev;
+
+reg [0:6] FSM_LEDS_expected_prev;
+reg [0:6] LedSign_expected_prev;
+reg [0:6] LeftLeds_expected_prev;
+reg [0:6] RightLeds_expected_prev;
+
+reg [0:6] last_FSM_LEDS_exp;
+reg [0:6] last_LedSign_exp;
+reg [0:6] last_LeftLeds_exp;
+reg [0:6] last_RightLeds_exp;
+
+reg trigger;
+
+integer i;
+integer nummismatches;
+
+reg [1:4] on_first_change ;
+
+
+initial
+begin
+trigger = 0;
+i = 0;
+nummismatches = 0;
+on_first_change = 4'b1;
+end
+
+// update real /o prevs
+
+always @(trigger)
+begin
+	FSM_LEDS_prev = FSM_LEDS;
+	LedSign_prev = LedSign;
+	LeftLeds_prev = LeftLeds;
+	RightLeds_prev = RightLeds;
+end
+
+// update expected /o prevs
+
+always @(trigger)
+begin
+	FSM_LEDS_expected_prev = FSM_LEDS_expected;
+	LedSign_expected_prev = LedSign_expected;
+	LeftLeds_expected_prev = LeftLeds_expected;
+	RightLeds_expected_prev = RightLeds_expected;
+end
+
+
+// expected FSM_LEDS[ 6 ]
+initial
+begin
+	FSM_LEDS_expected[6] = 1'bX;
+end 
+// expected FSM_LEDS[ 5 ]
+initial
+begin
+	FSM_LEDS_expected[5] = 1'bX;
+end 
+// expected FSM_LEDS[ 4 ]
+initial
+begin
+	FSM_LEDS_expected[4] = 1'bX;
+end 
+// expected FSM_LEDS[ 3 ]
+initial
+begin
+	FSM_LEDS_expected[3] = 1'bX;
+end 
+// expected FSM_LEDS[ 2 ]
+initial
+begin
+	FSM_LEDS_expected[2] = 1'bX;
+end 
+// expected FSM_LEDS[ 1 ]
+initial
+begin
+	FSM_LEDS_expected[1] = 1'bX;
+end 
+// expected FSM_LEDS[ 0 ]
+initial
+begin
+	FSM_LEDS_expected[0] = 1'bX;
+end 
+// expected LedSign[ 6 ]
+initial
+begin
+	LedSign_expected[6] = 1'bX;
+end 
+// expected LedSign[ 5 ]
+initial
+begin
+	LedSign_expected[5] = 1'bX;
+end 
+// expected LedSign[ 4 ]
+initial
+begin
+	LedSign_expected[4] = 1'bX;
+end 
+// expected LedSign[ 3 ]
+initial
+begin
+	LedSign_expected[3] = 1'bX;
+end 
+// expected LedSign[ 2 ]
+initial
+begin
+	LedSign_expected[2] = 1'bX;
+end 
+// expected LedSign[ 1 ]
+initial
+begin
+	LedSign_expected[1] = 1'bX;
+end 
+// expected LedSign[ 0 ]
+initial
+begin
+	LedSign_expected[0] = 1'bX;
+end 
+// expected LeftLeds[ 6 ]
+initial
+begin
+	LeftLeds_expected[6] = 1'bX;
+end 
+// expected LeftLeds[ 5 ]
+initial
+begin
+	LeftLeds_expected[5] = 1'bX;
+end 
+// expected LeftLeds[ 4 ]
+initial
+begin
+	LeftLeds_expected[4] = 1'bX;
+end 
+// expected LeftLeds[ 3 ]
+initial
+begin
+	LeftLeds_expected[3] = 1'bX;
+end 
+// expected LeftLeds[ 2 ]
+initial
+begin
+	LeftLeds_expected[2] = 1'bX;
+end 
+// expected LeftLeds[ 1 ]
+initial
+begin
+	LeftLeds_expected[1] = 1'bX;
+end 
+// expected LeftLeds[ 0 ]
+initial
+begin
+	LeftLeds_expected[0] = 1'bX;
+end 
+// expected RightLeds[ 6 ]
+initial
+begin
+	RightLeds_expected[6] = 1'bX;
+end 
+// expected RightLeds[ 5 ]
+initial
+begin
+	RightLeds_expected[5] = 1'bX;
+end 
+// expected RightLeds[ 4 ]
+initial
+begin
+	RightLeds_expected[4] = 1'bX;
+end 
+// expected RightLeds[ 3 ]
+initial
+begin
+	RightLeds_expected[3] = 1'bX;
+end 
+// expected RightLeds[ 2 ]
+initial
+begin
+	RightLeds_expected[2] = 1'bX;
+end 
+// expected RightLeds[ 1 ]
+initial
+begin
+	RightLeds_expected[1] = 1'bX;
+end 
+// expected RightLeds[ 0 ]
+initial
+begin
+	RightLeds_expected[0] = 1'bX;
+end 
+// generate trigger
+always @(FSM_LEDS_expected or FSM_LEDS or LedSign_expected or LedSign or LeftLeds_expected or LeftLeds or RightLeds_expected or RightLeds)
+begin
+	trigger <= ~trigger;
+end
+
+always @(posedge sampler_rx or negedge sampler_rx)
+begin
+`ifdef debug_tbench
+	$display("Scanning pattern %d @time = %t",i,$realtime );
+	i = i + 1;
+	$display("| expected FSM_LEDS = %b | expected LedSign = %b | expected LeftLeds = %b | expected RightLeds = %b | ",FSM_LEDS_expected_prev,LedSign_expected_prev,LeftLeds_expected_prev,RightLeds_expected_prev);
+	$display("| real FSM_LEDS = %b | real LedSign = %b | real LeftLeds = %b | real RightLeds = %b | ",FSM_LEDS_prev,LedSign_prev,LeftLeds_prev,RightLeds_prev);
+`endif
+	if (
+		( FSM_LEDS_expected_prev[0] !== 1'bx ) && ( FSM_LEDS_prev[0] !== FSM_LEDS_expected_prev[0] )
+		&& ((FSM_LEDS_expected_prev[0] !== last_FSM_LEDS_exp[0]) ||
+			on_first_change[1])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port FSM_LEDS[0] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", FSM_LEDS_expected_prev);
+		$display ("     Real value = %b", FSM_LEDS_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[1] = 1'b0;
+		last_FSM_LEDS_exp[0] = FSM_LEDS_expected_prev[0];
+	end
+	if (
+		( FSM_LEDS_expected_prev[1] !== 1'bx ) && ( FSM_LEDS_prev[1] !== FSM_LEDS_expected_prev[1] )
+		&& ((FSM_LEDS_expected_prev[1] !== last_FSM_LEDS_exp[1]) ||
+			on_first_change[1])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port FSM_LEDS[1] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", FSM_LEDS_expected_prev);
+		$display ("     Real value = %b", FSM_LEDS_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[1] = 1'b0;
+		last_FSM_LEDS_exp[1] = FSM_LEDS_expected_prev[1];
+	end
+	if (
+		( FSM_LEDS_expected_prev[2] !== 1'bx ) && ( FSM_LEDS_prev[2] !== FSM_LEDS_expected_prev[2] )
+		&& ((FSM_LEDS_expected_prev[2] !== last_FSM_LEDS_exp[2]) ||
+			on_first_change[1])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port FSM_LEDS[2] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", FSM_LEDS_expected_prev);
+		$display ("     Real value = %b", FSM_LEDS_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[1] = 1'b0;
+		last_FSM_LEDS_exp[2] = FSM_LEDS_expected_prev[2];
+	end
+	if (
+		( FSM_LEDS_expected_prev[3] !== 1'bx ) && ( FSM_LEDS_prev[3] !== FSM_LEDS_expected_prev[3] )
+		&& ((FSM_LEDS_expected_prev[3] !== last_FSM_LEDS_exp[3]) ||
+			on_first_change[1])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port FSM_LEDS[3] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", FSM_LEDS_expected_prev);
+		$display ("     Real value = %b", FSM_LEDS_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[1] = 1'b0;
+		last_FSM_LEDS_exp[3] = FSM_LEDS_expected_prev[3];
+	end
+	if (
+		( FSM_LEDS_expected_prev[4] !== 1'bx ) && ( FSM_LEDS_prev[4] !== FSM_LEDS_expected_prev[4] )
+		&& ((FSM_LEDS_expected_prev[4] !== last_FSM_LEDS_exp[4]) ||
+			on_first_change[1])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port FSM_LEDS[4] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", FSM_LEDS_expected_prev);
+		$display ("     Real value = %b", FSM_LEDS_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[1] = 1'b0;
+		last_FSM_LEDS_exp[4] = FSM_LEDS_expected_prev[4];
+	end
+	if (
+		( FSM_LEDS_expected_prev[5] !== 1'bx ) && ( FSM_LEDS_prev[5] !== FSM_LEDS_expected_prev[5] )
+		&& ((FSM_LEDS_expected_prev[5] !== last_FSM_LEDS_exp[5]) ||
+			on_first_change[1])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port FSM_LEDS[5] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", FSM_LEDS_expected_prev);
+		$display ("     Real value = %b", FSM_LEDS_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[1] = 1'b0;
+		last_FSM_LEDS_exp[5] = FSM_LEDS_expected_prev[5];
+	end
+	if (
+		( FSM_LEDS_expected_prev[6] !== 1'bx ) && ( FSM_LEDS_prev[6] !== FSM_LEDS_expected_prev[6] )
+		&& ((FSM_LEDS_expected_prev[6] !== last_FSM_LEDS_exp[6]) ||
+			on_first_change[1])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port FSM_LEDS[6] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", FSM_LEDS_expected_prev);
+		$display ("     Real value = %b", FSM_LEDS_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[1] = 1'b0;
+		last_FSM_LEDS_exp[6] = FSM_LEDS_expected_prev[6];
+	end
+	if (
+		( LedSign_expected_prev[0] !== 1'bx ) && ( LedSign_prev[0] !== LedSign_expected_prev[0] )
+		&& ((LedSign_expected_prev[0] !== last_LedSign_exp[0]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LedSign[0] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LedSign_expected_prev);
+		$display ("     Real value = %b", LedSign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_LedSign_exp[0] = LedSign_expected_prev[0];
+	end
+	if (
+		( LedSign_expected_prev[1] !== 1'bx ) && ( LedSign_prev[1] !== LedSign_expected_prev[1] )
+		&& ((LedSign_expected_prev[1] !== last_LedSign_exp[1]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LedSign[1] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LedSign_expected_prev);
+		$display ("     Real value = %b", LedSign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_LedSign_exp[1] = LedSign_expected_prev[1];
+	end
+	if (
+		( LedSign_expected_prev[2] !== 1'bx ) && ( LedSign_prev[2] !== LedSign_expected_prev[2] )
+		&& ((LedSign_expected_prev[2] !== last_LedSign_exp[2]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LedSign[2] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LedSign_expected_prev);
+		$display ("     Real value = %b", LedSign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_LedSign_exp[2] = LedSign_expected_prev[2];
+	end
+	if (
+		( LedSign_expected_prev[3] !== 1'bx ) && ( LedSign_prev[3] !== LedSign_expected_prev[3] )
+		&& ((LedSign_expected_prev[3] !== last_LedSign_exp[3]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LedSign[3] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LedSign_expected_prev);
+		$display ("     Real value = %b", LedSign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_LedSign_exp[3] = LedSign_expected_prev[3];
+	end
+	if (
+		( LedSign_expected_prev[4] !== 1'bx ) && ( LedSign_prev[4] !== LedSign_expected_prev[4] )
+		&& ((LedSign_expected_prev[4] !== last_LedSign_exp[4]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LedSign[4] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LedSign_expected_prev);
+		$display ("     Real value = %b", LedSign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_LedSign_exp[4] = LedSign_expected_prev[4];
+	end
+	if (
+		( LedSign_expected_prev[5] !== 1'bx ) && ( LedSign_prev[5] !== LedSign_expected_prev[5] )
+		&& ((LedSign_expected_prev[5] !== last_LedSign_exp[5]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LedSign[5] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LedSign_expected_prev);
+		$display ("     Real value = %b", LedSign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_LedSign_exp[5] = LedSign_expected_prev[5];
+	end
+	if (
+		( LedSign_expected_prev[6] !== 1'bx ) && ( LedSign_prev[6] !== LedSign_expected_prev[6] )
+		&& ((LedSign_expected_prev[6] !== last_LedSign_exp[6]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LedSign[6] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LedSign_expected_prev);
+		$display ("     Real value = %b", LedSign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_LedSign_exp[6] = LedSign_expected_prev[6];
+	end
+	if (
+		( LeftLeds_expected_prev[0] !== 1'bx ) && ( LeftLeds_prev[0] !== LeftLeds_expected_prev[0] )
+		&& ((LeftLeds_expected_prev[0] !== last_LeftLeds_exp[0]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LeftLeds[0] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LeftLeds_expected_prev);
+		$display ("     Real value = %b", LeftLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_LeftLeds_exp[0] = LeftLeds_expected_prev[0];
+	end
+	if (
+		( LeftLeds_expected_prev[1] !== 1'bx ) && ( LeftLeds_prev[1] !== LeftLeds_expected_prev[1] )
+		&& ((LeftLeds_expected_prev[1] !== last_LeftLeds_exp[1]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LeftLeds[1] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LeftLeds_expected_prev);
+		$display ("     Real value = %b", LeftLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_LeftLeds_exp[1] = LeftLeds_expected_prev[1];
+	end
+	if (
+		( LeftLeds_expected_prev[2] !== 1'bx ) && ( LeftLeds_prev[2] !== LeftLeds_expected_prev[2] )
+		&& ((LeftLeds_expected_prev[2] !== last_LeftLeds_exp[2]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LeftLeds[2] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LeftLeds_expected_prev);
+		$display ("     Real value = %b", LeftLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_LeftLeds_exp[2] = LeftLeds_expected_prev[2];
+	end
+	if (
+		( LeftLeds_expected_prev[3] !== 1'bx ) && ( LeftLeds_prev[3] !== LeftLeds_expected_prev[3] )
+		&& ((LeftLeds_expected_prev[3] !== last_LeftLeds_exp[3]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LeftLeds[3] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LeftLeds_expected_prev);
+		$display ("     Real value = %b", LeftLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_LeftLeds_exp[3] = LeftLeds_expected_prev[3];
+	end
+	if (
+		( LeftLeds_expected_prev[4] !== 1'bx ) && ( LeftLeds_prev[4] !== LeftLeds_expected_prev[4] )
+		&& ((LeftLeds_expected_prev[4] !== last_LeftLeds_exp[4]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LeftLeds[4] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LeftLeds_expected_prev);
+		$display ("     Real value = %b", LeftLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_LeftLeds_exp[4] = LeftLeds_expected_prev[4];
+	end
+	if (
+		( LeftLeds_expected_prev[5] !== 1'bx ) && ( LeftLeds_prev[5] !== LeftLeds_expected_prev[5] )
+		&& ((LeftLeds_expected_prev[5] !== last_LeftLeds_exp[5]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LeftLeds[5] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LeftLeds_expected_prev);
+		$display ("     Real value = %b", LeftLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_LeftLeds_exp[5] = LeftLeds_expected_prev[5];
+	end
+	if (
+		( LeftLeds_expected_prev[6] !== 1'bx ) && ( LeftLeds_prev[6] !== LeftLeds_expected_prev[6] )
+		&& ((LeftLeds_expected_prev[6] !== last_LeftLeds_exp[6]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port LeftLeds[6] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", LeftLeds_expected_prev);
+		$display ("     Real value = %b", LeftLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_LeftLeds_exp[6] = LeftLeds_expected_prev[6];
+	end
+	if (
+		( RightLeds_expected_prev[0] !== 1'bx ) && ( RightLeds_prev[0] !== RightLeds_expected_prev[0] )
+		&& ((RightLeds_expected_prev[0] !== last_RightLeds_exp[0]) ||
+			on_first_change[4])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port RightLeds[0] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", RightLeds_expected_prev);
+		$display ("     Real value = %b", RightLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[4] = 1'b0;
+		last_RightLeds_exp[0] = RightLeds_expected_prev[0];
+	end
+	if (
+		( RightLeds_expected_prev[1] !== 1'bx ) && ( RightLeds_prev[1] !== RightLeds_expected_prev[1] )
+		&& ((RightLeds_expected_prev[1] !== last_RightLeds_exp[1]) ||
+			on_first_change[4])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port RightLeds[1] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", RightLeds_expected_prev);
+		$display ("     Real value = %b", RightLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[4] = 1'b0;
+		last_RightLeds_exp[1] = RightLeds_expected_prev[1];
+	end
+	if (
+		( RightLeds_expected_prev[2] !== 1'bx ) && ( RightLeds_prev[2] !== RightLeds_expected_prev[2] )
+		&& ((RightLeds_expected_prev[2] !== last_RightLeds_exp[2]) ||
+			on_first_change[4])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port RightLeds[2] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", RightLeds_expected_prev);
+		$display ("     Real value = %b", RightLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[4] = 1'b0;
+		last_RightLeds_exp[2] = RightLeds_expected_prev[2];
+	end
+	if (
+		( RightLeds_expected_prev[3] !== 1'bx ) && ( RightLeds_prev[3] !== RightLeds_expected_prev[3] )
+		&& ((RightLeds_expected_prev[3] !== last_RightLeds_exp[3]) ||
+			on_first_change[4])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port RightLeds[3] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", RightLeds_expected_prev);
+		$display ("     Real value = %b", RightLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[4] = 1'b0;
+		last_RightLeds_exp[3] = RightLeds_expected_prev[3];
+	end
+	if (
+		( RightLeds_expected_prev[4] !== 1'bx ) && ( RightLeds_prev[4] !== RightLeds_expected_prev[4] )
+		&& ((RightLeds_expected_prev[4] !== last_RightLeds_exp[4]) ||
+			on_first_change[4])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port RightLeds[4] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", RightLeds_expected_prev);
+		$display ("     Real value = %b", RightLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[4] = 1'b0;
+		last_RightLeds_exp[4] = RightLeds_expected_prev[4];
+	end
+	if (
+		( RightLeds_expected_prev[5] !== 1'bx ) && ( RightLeds_prev[5] !== RightLeds_expected_prev[5] )
+		&& ((RightLeds_expected_prev[5] !== last_RightLeds_exp[5]) ||
+			on_first_change[4])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port RightLeds[5] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", RightLeds_expected_prev);
+		$display ("     Real value = %b", RightLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[4] = 1'b0;
+		last_RightLeds_exp[5] = RightLeds_expected_prev[5];
+	end
+	if (
+		( RightLeds_expected_prev[6] !== 1'bx ) && ( RightLeds_prev[6] !== RightLeds_expected_prev[6] )
+		&& ((RightLeds_expected_prev[6] !== last_RightLeds_exp[6]) ||
+			on_first_change[4])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port RightLeds[6] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", RightLeds_expected_prev);
+		$display ("     Real value = %b", RightLeds_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[4] = 1'b0;
+		last_RightLeds_exp[6] = RightLeds_expected_prev[6];
+	end
+
+	trigger <= ~trigger;
+end
+initial 
+
+begin 
+$timeformat(-12,3," ps",6);
+#400000;
+if (nummismatches > 0)
+	$display ("%d mismatched vectors : Simulation failed !",nummismatches);
+else
+	$display ("Simulation passed !");
+$finish;
+end 
+endmodule
+
+module Lab6BlockDiagram_vlg_vec_tst();
+// constants                                           
+// general purpose registers
+reg [7:0] A;
+reg [7:0] B;
+reg clock;
+reg data_in;
+reg Enable;
+reg resetFSM;
+reg resetLatches;
+// wires                                               
+wire [0:6] FSM_LEDS;
+wire [0:6] LedSign;
+wire [0:6] LeftLeds;
+wire [0:6] RightLeds;
+
+wire sampler;                             
+
+// assign statements (if any)                          
+Lab6BlockDiagram i1 (
+// port map - connection between master ports and signals/registers   
+	.A(A),
+	.B(B),
+	.clock(clock),
+	.data_in(data_in),
+	.Enable(Enable),
+	.FSM_LEDS(FSM_LEDS),
+	.LedSign(LedSign),
+	.LeftLeds(LeftLeds),
+	.resetFSM(resetFSM),
+	.resetLatches(resetLatches),
+	.RightLeds(RightLeds)
+);
+// A[ 7 ]
+initial
+begin
+	A[7] = 1'b0;
+end 
+// A[ 6 ]
+initial
+begin
+	A[6] = 1'b0;
+end 
+// A[ 5 ]
+initial
+begin
+	A[5] = 1'b1;
+end 
+// A[ 4 ]
+initial
+begin
+	A[4] = 1'b1;
+end 
+// A[ 3 ]
+initial
+begin
+	A[3] = 1'b1;
+end 
+// A[ 2 ]
+initial
+begin
+	A[2] = 1'b0;
+end 
+// A[ 1 ]
+initial
+begin
+	A[1] = 1'b1;
+end 
+// A[ 0 ]
+initial
+begin
+	A[0] = 1'b1;
+end 
+// B[ 7 ]
+initial
+begin
+	B[7] = 1'b0;
+end 
+// B[ 6 ]
+initial
+begin
+	B[6] = 1'b1;
+end 
+// B[ 5 ]
+initial
+begin
+	B[5] = 1'b0;
+end 
+// B[ 4 ]
+initial
+begin
+	B[4] = 1'b1;
+end 
+// B[ 3 ]
+initial
+begin
+	B[3] = 1'b1;
+end 
+// B[ 2 ]
+initial
+begin
+	B[2] = 1'b1;
+end 
+// B[ 1 ]
+initial
+begin
+	B[1] = 1'b1;
+end 
+// B[ 0 ]
+initial
+begin
+	B[0] = 1'b0;
+end 
+
+// clock
+initial
+begin
+	clock = 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+	clock = #10000 1'b1;
+	clock = #10000 1'b0;
+end 
+
+// data_in
+initial
+begin
+	data_in = 1'b0;
+	data_in = #20000 1'b1;
+	data_in = #20000 1'b0;
+	data_in = #20000 1'b1;
+	data_in = #20000 1'b0;
+	data_in = #20000 1'b1;
+	data_in = #20000 1'b0;
+	data_in = #20000 1'b1;
+	data_in = #20000 1'b0;
+	data_in = #20000 1'b1;
+	data_in = #20000 1'b0;
+	data_in = #20000 1'b1;
+	data_in = #20000 1'b0;
+	data_in = #20000 1'b1;
+	data_in = #20000 1'b0;
+	data_in = #20000 1'b1;
+	data_in = #20000 1'b0;
+	data_in = #20000 1'b1;
+	data_in = #20000 1'b0;
+end 
+
+// Enable
+initial
+begin
+	Enable = 1'b1;
+end 
+
+// resetFSM
+initial
+begin
+	resetFSM = 1'b0;
+end 
+
+// resetLatches
+initial
+begin
+	resetLatches = 1'b0;
+end 
+
+Lab6BlockDiagram_vlg_sample_tst tb_sample (
+	.A(A),
+	.B(B),
+	.clock(clock),
+	.data_in(data_in),
+	.Enable(Enable),
+	.resetFSM(resetFSM),
+	.resetLatches(resetLatches),
+	.sampler_tx(sampler)
+);
+
+Lab6BlockDiagram_vlg_check_tst tb_out(
+	.FSM_LEDS(FSM_LEDS),
+	.LedSign(LedSign),
+	.LeftLeds(LeftLeds),
+	.RightLeds(RightLeds),
+	.sampler_rx(sampler)
+);
+endmodule
+

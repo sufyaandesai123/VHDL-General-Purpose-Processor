@@ -1,0 +1,354 @@
+Simulator report for Lab6
+Mon Nov 24 15:55:57 2025
+Quartus II 32-bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Simulator Summary
+  3. Simulator Settings
+  4. Simulation Waveforms
+  5. Coverage Summary
+  6. Complete 1/0-Value Coverage
+  7. Missing 1-Value Coverage
+  8. Missing 0-Value Coverage
+  9. Simulator INI Usage
+ 10. Simulator Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------+
+; Simulator Summary                          ;
++-----------------------------+--------------+
+; Type                        ; Value        ;
++-----------------------------+--------------+
+; Simulation Start Time       ; 0 ps         ;
+; Simulation End Time         ; 400.0 ns     ;
+; Simulation Netlist Size     ; 75 nodes     ;
+; Simulation Coverage         ;      10.67 % ;
+; Total Number of Transitions ; 144          ;
+; Simulation Breakpoints      ; 0            ;
+; Family                      ; Cyclone II   ;
++-----------------------------+--------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Simulator Settings                                                                                                                                                  ;
++--------------------------------------------------------------------------------------------+--------------------------------------------------------+---------------+
+; Option                                                                                     ; Setting                                                ; Default Value ;
++--------------------------------------------------------------------------------------------+--------------------------------------------------------+---------------+
+; Simulation mode                                                                            ; Functional                                             ; Timing        ;
+; Start time                                                                                 ; 0 ns                                                   ; 0 ns          ;
+; Simulation results format                                                                  ; VWF                                                    ;               ;
+; Vector input source                                                                        ; /home/student1/kmhasan/Downloads/Lab6 (2)/lab6wave.vwf ;               ;
+; Add pins automatically to simulation output waveforms                                      ; On                                                     ; On            ;
+; Check outputs                                                                              ; Off                                                    ; Off           ;
+; Report simulation coverage                                                                 ; On                                                     ; On            ;
+; Display complete 1/0 value coverage report                                                 ; On                                                     ; On            ;
+; Display missing 1-value coverage report                                                    ; On                                                     ; On            ;
+; Display missing 0-value coverage report                                                    ; On                                                     ; On            ;
+; Detect setup and hold time violations                                                      ; Off                                                    ; Off           ;
+; Detect glitches                                                                            ; Off                                                    ; Off           ;
+; Disable timing delays in Timing Simulation                                                 ; Off                                                    ; Off           ;
+; Generate Signal Activity File                                                              ; Off                                                    ; Off           ;
+; Generate VCD File for PowerPlay Power Analyzer                                             ; Off                                                    ; Off           ;
+; Group bus channels in simulation results                                                   ; Off                                                    ; Off           ;
+; Preserve fewer signal transitions to reduce memory requirements                            ; On                                                     ; On            ;
+; Trigger vector comparison with the specified mode                                          ; INPUT_EDGE                                             ; INPUT_EDGE    ;
+; Disable setup and hold time violations detection in input registers of bi-directional pins ; Off                                                    ; Off           ;
+; Overwrite Waveform Inputs With Simulation Outputs                                          ; Off                                                    ;               ;
+; Perform Glitch Filtering in Timing Simulation                                              ; Auto                                                   ; Auto          ;
++--------------------------------------------------------------------------------------------+--------------------------------------------------------+---------------+
+
+
++----------------------+
+; Simulation Waveforms ;
++----------------------+
+Waveform report data cannot be output to ASCII.
+Please use Quartus II 32-bit to view the waveform report data.
+
+
++--------------------------------------------------------------------+
+; Coverage Summary                                                   ;
++-----------------------------------------------------+--------------+
+; Type                                                ; Value        ;
++-----------------------------------------------------+--------------+
+; Total coverage as a percentage                      ;      10.67 % ;
+; Total nodes checked                                 ; 75           ;
+; Total output ports checked                          ; 75           ;
+; Total output ports with complete 1/0-value coverage ; 8            ;
+; Total output ports with no 1/0-value coverage       ; 67           ;
+; Total output ports with no 1-value coverage         ; 67           ;
+; Total output ports with no 0-value coverage         ; 67           ;
++-----------------------------------------------------+--------------+
+
+
+The following table displays output ports that toggle between 1 and 0 during simulation.
++------------------------------------------------------------------+
+; Complete 1/0-Value Coverage                                      ;
++-----------------------+-----------------------+------------------+
+; Node Name             ; Output Port Name      ; Output Port Type ;
++-----------------------+-----------------------+------------------+
+; |newfsm|y~0           ; |newfsm|y~0           ; out              ;
+; |newfsm|y~1           ; |newfsm|y~1           ; out              ;
+; |newfsm|data_in       ; |newfsm|data_in       ; out              ;
+; |newfsm|student_id[1] ; |newfsm|student_id[1] ; pin_out          ;
+; |newfsm|y.s0~0        ; |newfsm|y.s0~0        ; out0             ;
+; |newfsm|y.s1~0        ; |newfsm|y.s1~0        ; out0             ;
+; |newfsm|Selector2~0   ; |newfsm|Selector2~0   ; out0             ;
+; |newfsm|Selector2~2   ; |newfsm|Selector2~2   ; out0             ;
++-----------------------+-----------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 1 during simulation.
++------------------------------------------------------------------------+
+; Missing 1-Value Coverage                                               ;
++--------------------------+--------------------------+------------------+
+; Node Name                ; Output Port Name         ; Output Port Type ;
++--------------------------+--------------------------+------------------+
+; |newfsm|y~2              ; |newfsm|y~2              ; out              ;
+; |newfsm|y~3              ; |newfsm|y~3              ; out              ;
+; |newfsm|y~4              ; |newfsm|y~4              ; out              ;
+; |newfsm|y~5              ; |newfsm|y~5              ; out              ;
+; |newfsm|y~6              ; |newfsm|y~6              ; out              ;
+; |newfsm|y~7              ; |newfsm|y~7              ; out              ;
+; |newfsm|y~8              ; |newfsm|y~8              ; out              ;
+; |newfsm|y.s0             ; |newfsm|y.s0             ; regout           ;
+; |newfsm|y.s1             ; |newfsm|y.s1             ; regout           ;
+; |newfsm|y.s2             ; |newfsm|y.s2             ; regout           ;
+; |newfsm|y.s3             ; |newfsm|y.s3             ; regout           ;
+; |newfsm|y.s4             ; |newfsm|y.s4             ; regout           ;
+; |newfsm|y.s5             ; |newfsm|y.s5             ; regout           ;
+; |newfsm|y.s6             ; |newfsm|y.s6             ; regout           ;
+; |newfsm|y.s7             ; |newfsm|y.s7             ; regout           ;
+; |newfsm|y.s8             ; |newfsm|y.s8             ; regout           ;
+; |newfsm|WideOr0          ; |newfsm|WideOr0          ; out0             ;
+; |newfsm|WideOr1          ; |newfsm|WideOr1          ; out0             ;
+; |newfsm|WideOr2          ; |newfsm|WideOr2          ; out0             ;
+; |newfsm|student_id~0     ; |newfsm|student_id~0     ; out0             ;
+; |newfsm|WideOr5          ; |newfsm|WideOr5          ; out0             ;
+; |newfsm|WideOr7          ; |newfsm|WideOr7          ; out0             ;
+; |newfsm|student_id~1     ; |newfsm|student_id~1     ; out0             ;
+; |newfsm|clk              ; |newfsm|clk              ; out              ;
+; |newfsm|reset            ; |newfsm|reset            ; out              ;
+; |newfsm|student_id[0]    ; |newfsm|student_id[0]    ; pin_out          ;
+; |newfsm|student_id[2]    ; |newfsm|student_id[2]    ; pin_out          ;
+; |newfsm|student_id[3]    ; |newfsm|student_id[3]    ; pin_out          ;
+; |newfsm|current_state[0] ; |newfsm|current_state[0] ; pin_out          ;
+; |newfsm|current_state[1] ; |newfsm|current_state[1] ; pin_out          ;
+; |newfsm|current_state[2] ; |newfsm|current_state[2] ; pin_out          ;
+; |newfsm|current_state[3] ; |newfsm|current_state[3] ; pin_out          ;
+; |newfsm|y~9              ; |newfsm|y~9              ; out0             ;
+; |newfsm|y~10             ; |newfsm|y~10             ; out0             ;
+; |newfsm|y~12             ; |newfsm|y~12             ; out0             ;
+; |newfsm|y~14             ; |newfsm|y~14             ; out0             ;
+; |newfsm|y.s2~0           ; |newfsm|y.s2~0           ; out0             ;
+; |newfsm|y~16             ; |newfsm|y~16             ; out0             ;
+; |newfsm|y.s3~0           ; |newfsm|y.s3~0           ; out0             ;
+; |newfsm|y~18             ; |newfsm|y~18             ; out0             ;
+; |newfsm|y.s4~0           ; |newfsm|y.s4~0           ; out0             ;
+; |newfsm|y~20             ; |newfsm|y~20             ; out0             ;
+; |newfsm|y.s5~0           ; |newfsm|y.s5~0           ; out0             ;
+; |newfsm|y~22             ; |newfsm|y~22             ; out0             ;
+; |newfsm|y.s6~0           ; |newfsm|y.s6~0           ; out0             ;
+; |newfsm|y~24             ; |newfsm|y~24             ; out0             ;
+; |newfsm|y.s7~0           ; |newfsm|y.s7~0           ; out0             ;
+; |newfsm|y~26             ; |newfsm|y~26             ; out0             ;
+; |newfsm|y.s8~0           ; |newfsm|y.s8~0           ; out0             ;
+; |newfsm|y~28             ; |newfsm|y~28             ; out0             ;
+; |newfsm|y~32             ; |newfsm|y~32             ; out0             ;
+; |newfsm|y~36             ; |newfsm|y~36             ; out0             ;
+; |newfsm|Selector0~0      ; |newfsm|Selector0~0      ; out0             ;
+; |newfsm|Selector0~1      ; |newfsm|Selector0~1      ; out0             ;
+; |newfsm|Selector0~2      ; |newfsm|Selector0~2      ; out0             ;
+; |newfsm|Selector0~3      ; |newfsm|Selector0~3      ; out0             ;
+; |newfsm|Selector1~0      ; |newfsm|Selector1~0      ; out0             ;
+; |newfsm|Selector1~1      ; |newfsm|Selector1~1      ; out0             ;
+; |newfsm|Selector1~2      ; |newfsm|Selector1~2      ; out0             ;
+; |newfsm|Selector1~3      ; |newfsm|Selector1~3      ; out0             ;
+; |newfsm|Selector1~4      ; |newfsm|Selector1~4      ; out0             ;
+; |newfsm|Selector2~1      ; |newfsm|Selector2~1      ; out0             ;
+; |newfsm|Selector3~0      ; |newfsm|Selector3~0      ; out0             ;
+; |newfsm|Selector3~1      ; |newfsm|Selector3~1      ; out0             ;
+; |newfsm|Selector3~2      ; |newfsm|Selector3~2      ; out0             ;
+; |newfsm|Selector3~3      ; |newfsm|Selector3~3      ; out0             ;
+; |newfsm|Selector3~4      ; |newfsm|Selector3~4      ; out0             ;
++--------------------------+--------------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 0 during simulation.
++------------------------------------------------------------------------+
+; Missing 0-Value Coverage                                               ;
++--------------------------+--------------------------+------------------+
+; Node Name                ; Output Port Name         ; Output Port Type ;
++--------------------------+--------------------------+------------------+
+; |newfsm|y~2              ; |newfsm|y~2              ; out              ;
+; |newfsm|y~3              ; |newfsm|y~3              ; out              ;
+; |newfsm|y~4              ; |newfsm|y~4              ; out              ;
+; |newfsm|y~5              ; |newfsm|y~5              ; out              ;
+; |newfsm|y~6              ; |newfsm|y~6              ; out              ;
+; |newfsm|y~7              ; |newfsm|y~7              ; out              ;
+; |newfsm|y~8              ; |newfsm|y~8              ; out              ;
+; |newfsm|y.s0             ; |newfsm|y.s0             ; regout           ;
+; |newfsm|y.s1             ; |newfsm|y.s1             ; regout           ;
+; |newfsm|y.s2             ; |newfsm|y.s2             ; regout           ;
+; |newfsm|y.s3             ; |newfsm|y.s3             ; regout           ;
+; |newfsm|y.s4             ; |newfsm|y.s4             ; regout           ;
+; |newfsm|y.s5             ; |newfsm|y.s5             ; regout           ;
+; |newfsm|y.s6             ; |newfsm|y.s6             ; regout           ;
+; |newfsm|y.s7             ; |newfsm|y.s7             ; regout           ;
+; |newfsm|y.s8             ; |newfsm|y.s8             ; regout           ;
+; |newfsm|WideOr0          ; |newfsm|WideOr0          ; out0             ;
+; |newfsm|WideOr1          ; |newfsm|WideOr1          ; out0             ;
+; |newfsm|WideOr2          ; |newfsm|WideOr2          ; out0             ;
+; |newfsm|student_id~0     ; |newfsm|student_id~0     ; out0             ;
+; |newfsm|WideOr5          ; |newfsm|WideOr5          ; out0             ;
+; |newfsm|WideOr7          ; |newfsm|WideOr7          ; out0             ;
+; |newfsm|student_id~1     ; |newfsm|student_id~1     ; out0             ;
+; |newfsm|clk              ; |newfsm|clk              ; out              ;
+; |newfsm|reset            ; |newfsm|reset            ; out              ;
+; |newfsm|student_id[0]    ; |newfsm|student_id[0]    ; pin_out          ;
+; |newfsm|student_id[2]    ; |newfsm|student_id[2]    ; pin_out          ;
+; |newfsm|student_id[3]    ; |newfsm|student_id[3]    ; pin_out          ;
+; |newfsm|current_state[0] ; |newfsm|current_state[0] ; pin_out          ;
+; |newfsm|current_state[1] ; |newfsm|current_state[1] ; pin_out          ;
+; |newfsm|current_state[2] ; |newfsm|current_state[2] ; pin_out          ;
+; |newfsm|current_state[3] ; |newfsm|current_state[3] ; pin_out          ;
+; |newfsm|y~9              ; |newfsm|y~9              ; out0             ;
+; |newfsm|y~10             ; |newfsm|y~10             ; out0             ;
+; |newfsm|y~12             ; |newfsm|y~12             ; out0             ;
+; |newfsm|y~14             ; |newfsm|y~14             ; out0             ;
+; |newfsm|y.s2~0           ; |newfsm|y.s2~0           ; out0             ;
+; |newfsm|y~16             ; |newfsm|y~16             ; out0             ;
+; |newfsm|y.s3~0           ; |newfsm|y.s3~0           ; out0             ;
+; |newfsm|y~18             ; |newfsm|y~18             ; out0             ;
+; |newfsm|y.s4~0           ; |newfsm|y.s4~0           ; out0             ;
+; |newfsm|y~20             ; |newfsm|y~20             ; out0             ;
+; |newfsm|y.s5~0           ; |newfsm|y.s5~0           ; out0             ;
+; |newfsm|y~22             ; |newfsm|y~22             ; out0             ;
+; |newfsm|y.s6~0           ; |newfsm|y.s6~0           ; out0             ;
+; |newfsm|y~24             ; |newfsm|y~24             ; out0             ;
+; |newfsm|y.s7~0           ; |newfsm|y.s7~0           ; out0             ;
+; |newfsm|y~26             ; |newfsm|y~26             ; out0             ;
+; |newfsm|y.s8~0           ; |newfsm|y.s8~0           ; out0             ;
+; |newfsm|y~28             ; |newfsm|y~28             ; out0             ;
+; |newfsm|y~32             ; |newfsm|y~32             ; out0             ;
+; |newfsm|y~36             ; |newfsm|y~36             ; out0             ;
+; |newfsm|Selector0~0      ; |newfsm|Selector0~0      ; out0             ;
+; |newfsm|Selector0~1      ; |newfsm|Selector0~1      ; out0             ;
+; |newfsm|Selector0~2      ; |newfsm|Selector0~2      ; out0             ;
+; |newfsm|Selector0~3      ; |newfsm|Selector0~3      ; out0             ;
+; |newfsm|Selector1~0      ; |newfsm|Selector1~0      ; out0             ;
+; |newfsm|Selector1~1      ; |newfsm|Selector1~1      ; out0             ;
+; |newfsm|Selector1~2      ; |newfsm|Selector1~2      ; out0             ;
+; |newfsm|Selector1~3      ; |newfsm|Selector1~3      ; out0             ;
+; |newfsm|Selector1~4      ; |newfsm|Selector1~4      ; out0             ;
+; |newfsm|Selector2~1      ; |newfsm|Selector2~1      ; out0             ;
+; |newfsm|Selector3~0      ; |newfsm|Selector3~0      ; out0             ;
+; |newfsm|Selector3~1      ; |newfsm|Selector3~1      ; out0             ;
+; |newfsm|Selector3~2      ; |newfsm|Selector3~2      ; out0             ;
+; |newfsm|Selector3~3      ; |newfsm|Selector3~3      ; out0             ;
+; |newfsm|Selector3~4      ; |newfsm|Selector3~4      ; out0             ;
++--------------------------+--------------------------+------------------+
+
+
++---------------------+
+; Simulator INI Usage ;
++--------+------------+
+; Option ; Usage      ;
++--------+------------+
+
+
++--------------------+
+; Simulator Messages ;
++--------------------+
+Info: *******************************************************************
+Info: Running Quartus II 32-bit Simulator
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version
+    Info: Processing started: Mon Nov 24 15:55:54 2025
+Info: Command: quartus_sim --simulation_results_format=VWF Lab6 -c Lab6
+Info (324025): Using vector source file "/home/student1/kmhasan/Downloads/Lab6 (2)/lab6wave.vwf"
+Warning (328014): Can't find node "A[7]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "A[6]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "A[5]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "A[4]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "A[3]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "A[2]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "A[1]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "A[0]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "B[7]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "B[6]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "B[5]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "B[4]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "B[3]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "B[2]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "B[1]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "B[0]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "clock" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "Enable" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "FSM_LEDS[6]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "FSM_LEDS[5]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "FSM_LEDS[4]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "FSM_LEDS[3]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "FSM_LEDS[2]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "FSM_LEDS[1]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "FSM_LEDS[0]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LedSign[6]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LedSign[5]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LedSign[4]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LedSign[3]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LedSign[2]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LedSign[1]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LedSign[0]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LeftLeds[6]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LeftLeds[5]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LeftLeds[4]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LeftLeds[3]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LeftLeds[2]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LeftLeds[1]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "LeftLeds[0]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "resetFSM" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "resetLatches" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "RightLeds[6]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "RightLeds[5]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "RightLeds[4]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "RightLeds[3]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "RightLeds[2]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "RightLeds[1]" for functional simulation. Ignored vector source file node.
+Warning (328014): Can't find node "RightLeds[0]" for functional simulation. Ignored vector source file node.
+Warning (328012): Can't find signal in vector source file for input pin "|newfsm|clk"
+Warning (328012): Can't find signal in vector source file for input pin "|newfsm|reset"
+Info (310003): Option to preserve fewer signal transitions to reduce memory requirements is enabled
+    Info (310004): Simulation has been partitioned into sub-simulations according to the maximum transition count determined by the engine. Transitions from memory will be flushed out to disk at the end of each sub-simulation to reduce memory requirements.
+Info (310002): Simulation partitioned into 1 sub-simulations
+Info (328053): Simulation coverage is      10.67 %
+Info (328052): Number of transitions in simulation is 144
+Info (324045): Vector file Lab6.sim.vwf is saved in VWF text format. You can compress it into CVWF format in order to reduce file size. For more details please refer to the Quartus II Help.
+Info: Quartus II 32-bit Simulator was successful. 0 errors, 50 warnings
+    Info: Peak virtual memory: 274 megabytes
+    Info: Processing ended: Mon Nov 24 15:55:57 2025
+    Info: Elapsed time: 00:00:03
+    Info: Total CPU time (on all processors): 00:00:00
+
+
